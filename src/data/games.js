@@ -1,6 +1,6 @@
 export const games = [
   { id: "calm-crossword", title: "Calm Crossword", description: "A gentle word puzzle for focus, vocabulary and reflection.", type: "crossword", durationMinutes: 5, steps: 5, categories: ["Focus", "Learning"], difficulty: "Gentle", rewardPoints: 20, icon: "▦" },
-  { id: "calm-slide", title: "Calm Slide Puzzle", description: "Move the tiles and rebuild a quiet Calm Bear scene.", type: "slide", durationMinutes: 5, steps: 5, categories: ["Focus", "Patience"], difficulty: "Easy", rewardPoints: 20, icon: "▧" },
+  { id: "calm-slide", title: "Innervelle Slide Puzzle", description: "Move the tiles and rebuild a quiet Innervelle scene.", type: "slide", durationMinutes: 5, steps: 5, categories: ["Focus", "Patience"], difficulty: "Easy", rewardPoints: 20, icon: "▧" },
   { id: "calm-wheel", title: "Calm Choice Wheel", description: "Let a friendly wheel choose one tiny reset for you.", type: "wheel", durationMinutes: 3, steps: 5, categories: ["Reset", "Self-care"], difficulty: "Gentle", rewardPoints: 15, icon: "◌" },
   { id: "calm-treasure", title: "Calm Treasure Hunt", description: "Follow five clues and unlock a small moment of calm.", type: "treasure", durationMinutes: 6, steps: 5, categories: ["Quest", "Learning"], difficulty: "Gentle", rewardPoints: 25, icon: "◇" },
   { id: "calm-hidden", title: "Calm Hidden Object Hunt", description: "Explore a cosy scene and notice details hiding in plain sight.", type: "hidden", durationMinutes: 4, steps: 5, categories: ["Attention", "Visual"], difficulty: "Easy", rewardPoints: 20, icon: "⌕" }

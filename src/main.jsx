@@ -49,7 +49,7 @@ const challengeDays = [
 ];
 
 const quizQuestions = [
-  { q: "Which colour is the Calm Bear's little leaf?", options: ["Sage green", "Sky blue", "Coral"], answer: "Sage green" },
+  { q: "Which colour is Innervelle's little leaf?", options: ["Sage green", "Sky blue", "Coral"], answer: "Sage green" },
   { q: "When a friend is sad, what is a kind first step?", options: ["Listen", "Laugh", "Ignore"], answer: "Listen" },
   { q: "If your mind is racing, what can you try first?", options: ["Pause and breathe", "Shout", "Skip every feeling"], answer: "Pause and breathe" },
   { q: "What does the 5-4-3-2-1 technique help with?", options: ["Grounding in the present", "Running faster", "Counting sheep"], answer: "Grounding in the present" },
@@ -71,9 +71,9 @@ const wellnessTips = [
 ];
 
 const testimonials = [
-  { name: "Riya", text: "Calm Bear helped me build a breathing habit I actually stick to. It's like a tiny hug for my brain.", avatar: "R" },
-  { name: "Arjun", text: "The Hinglish chat feels so natural. Like talking to a friend who actually gets it.", avatar: "A" },
-  { name: "Maya", text: "I sleep better since I started the 30-day challenge. Highly recommend it!", avatar: "M" },
+  { name: "Riya", text: "Innervelle helped me build a breathing habit I actually stick to. It feels like a tiny pause for my brain.", avatar: "R" },
+  { name: "Arjun", text: "The Hinglish chat feels so natural. Like talking to a thoughtful companion who gets it.", avatar: "A" },
+  { name: "Maya", text: "I sleep better since I started the 30-day challenge. The experience feels beautifully calm.", avatar: "M" },
   { name: "Sam", text: "The activities are short enough that I never feel overwhelmed. Perfect for busy days.", avatar: "S" }
 ];
 
@@ -404,7 +404,7 @@ function Header({ user, page, navigate, mobileOpen, setMobileOpen, logout, compl
   return <header className="site-header">
     <button className="brand" onClick={() => navigate(user ? "dashboard" : "home")}>
       <motion.span className="brand-mark" animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>✦</motion.span>
-      <span>calm<span>bear</span></span>
+      <span>innervelle</span>
     </button>
     {user && <>
       <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
@@ -453,7 +453,7 @@ function Home({ navigate, motionProps }) {
           Make room for <em>calm.</em>
         </motion.h1>
         <motion.p className="hero-lede" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-          Meet Calm Bear, your warm little companion for stress, sleep, focus and the moments when life feels like a lot.
+          Meet Innervelle, your calm wellness companion for stress, sleep, focus and the moments when life feels like a lot.
         </motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
           <button className="button primary" onClick={() => navigate("auth")}>Find your calm <ArrowRight size={17} /></button>
@@ -463,7 +463,7 @@ function Home({ navigate, motionProps }) {
       </div>
       <div className="hero-art">
         <motion.div className="sun-orb" animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }} />
-        <div className="hero-image-wrap"><img src={heroImage} alt="Calm Bear sitting calmly beside a plant" /></div>
+        <div className="hero-image-wrap"><img src={heroImage} alt="Innervelle wellness companion sitting beside a plant" /></div>
         <motion.div className="floating-note note-one" animate={{ y: [0, -8, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>
           <span className="note-icon">☼</span><div><strong>Take a breath</strong><small>2 min reset</small></div>
         </motion.div>
@@ -483,12 +483,12 @@ function Home({ navigate, motionProps }) {
     {/* How it Works */}
     <ScrollSection className="home-intro">
       <div><p className="eyebrow">HOW IT WORKS</p><h2>Feel it. Name it. <em>Shift it.</em></h2></div>
-      <p>Start with whatever is on your mind. Calm Bear listens without judgement, then gives you one small, doable next step.</p>
+      <p>Start with whatever is on your mind. Innervelle listens without judgement, then gives you one small, doable next step.</p>
     </ScrollSection>
 
     <div className="feature-row">
       {[
-        { icon: <MessageCircle />, title: "Tell Calm Bear", body: "Chat in English, Hindi or Hinglish. Say it exactly how it feels." },
+        { icon: <MessageCircle />, title: "Tell Innervelle", body: "Chat in English, Hindi or Hinglish. Say it exactly how it feels." },
         { icon: <Sparkles />, title: "Get a tiny plan", body: "A personalised activity appears, matched to your mood and your time." },
         { icon: <Trophy />, title: "See your progress", body: "Collect calm moments, build a streak and keep the wins that matter." },
       ].map((f, i) => (
@@ -498,9 +498,9 @@ function Home({ navigate, motionProps }) {
       ))}
     </div>
 
-    {/* Why Calm Bear Section */}
+    {/* Why Innervelle Section */}
     <ScrollSection className="why-calmbear-section">
-      <p className="eyebrow">WHY CALM BEAR?</p>
+      <p className="eyebrow">WHY INNERVELLE?</p>
       <h2>Built with <em>care</em>, not pressure.</h2>
       <div className="why-grid">
         {[
@@ -602,7 +602,7 @@ function Home({ navigate, motionProps }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2024 Calm Bear. Made with ♡</span>
+        <span>© 2026 Innervelle. Made with care.</span>
       </div>
     </footer>
   </div>;
@@ -611,7 +611,7 @@ function Home({ navigate, motionProps }) {
 function Feature({ icon, title, body }) { return <div className="feature"><span className="feature-icon">{icon}</span><h3>{title}</h3><p>{body}</p></div> }
 
 /* ─── AUTH ─── */
-function Auth({ mode, setMode, handleAuth, motionProps }) { return <div className="page centered-page" {...motionProps}><div className="auth-panel"><div className="auth-aside"><span className="aside-symbol">✦</span><h1>A little more room to breathe.</h1><p>Set up your calm space and let Calm Bear remember what helps you feel like yourself.</p><div className="aside-quote">"You don't have to solve everything today."</div></div><div className="auth-form"><div className="form-top"><span className="eyebrow">YOUR CALM SPACE</span><h2>{mode === "signup" ? "Welcome in." : "Good to see you."}</h2><p>{mode === "signup" ? "Create a profile in under a minute." : "Pick up where you left off."}</p></div><form onSubmit={handleAuth}>{mode === "signup" && <label>Name<input name="name" placeholder="What should we call you?" required /></label>}<label>Email<input type="email" name="email" placeholder="you@example.com" required /></label><label>Password<input type="password" name="password" placeholder="At least 6 characters" minLength="6" required /></label><label className="consent"><input type="checkbox" required /><span>I agree to the wellness and privacy guidelines.</span></label><button className="button primary full">{mode === "signup" ? "Create my space" : "Sign in"}<ArrowRight size={17} /></button></form><button className="switch-auth" onClick={() => setMode(mode === "signup" ? "login" : "signup")}>{mode === "signup" ? "Already have a space? Sign in" : "New here? Create an account"}</button><p className="legal-note"><LockKeyhole size={13} /> Your demo profile stays in this browser.</p></div></div></div> }
+function Auth({ mode, setMode, handleAuth, motionProps }) { return <div className="page centered-page" {...motionProps}><div className="auth-panel"><div className="auth-aside"><span className="aside-symbol">✦</span><h1>A little more room to breathe.</h1><p>Set up your Innervelle space and let your preferences guide a more personal wellness experience.</p><div className="aside-quote">"You don't have to solve everything today."</div></div><div className="auth-form"><div className="form-top"><span className="eyebrow">YOUR INNERVELLE SPACE</span><h2>{mode === "signup" ? "Welcome in." : "Good to see you."}</h2><p>{mode === "signup" ? "Create a profile in under a minute." : "Pick up where you left off."}</p></div><form onSubmit={handleAuth}>{mode === "signup" && <label>Name<input name="name" placeholder="What should we call you?" required /></label>}<label>Email<input type="email" name="email" placeholder="you@example.com" required /></label><label>Password<input type="password" name="password" placeholder="At least 6 characters" minLength="6" required /></label><label className="consent"><input type="checkbox" required /><span>I agree to the wellness and privacy guidelines.</span></label><button className="button primary full">{mode === "signup" ? "Create my space" : "Sign in"}<ArrowRight size={17} /></button></form><button className="switch-auth" onClick={() => setMode(mode === "signup" ? "login" : "signup")}>{mode === "signup" ? "Already have a space? Sign in" : "New here? Create an account"}</button><p className="legal-note"><LockKeyhole size={13} /> Your demo profile stays in this browser.</p></div></div></div> }
 
 /* ─── ONBOARDING ─── */
 function Onboarding({ user, setUser, navigate, motionProps }) { const [step, setStep] = useState(0); const [goal, setGoal] = useState("stress"); const steps = [{ title: `Nice to meet you, ${user?.name?.split(" ")[0] || "friend"}.`, body: "Let's make your calm space feel like yours.", content: <div className="onboard-options"><span className="soft-chip selected">✦ Warm, private and personal</span><span className="soft-chip">No diagnosis</span><span className="soft-chip">No pressure</span></div> }, { title: "What would you like support with?", body: "Pick one to start. You can change this anytime.", content: <div className="goal-grid">{[["stress", "Feeling stressed", "〰"], ["sleep", "Better sleep", "☾"], ["focus", "More focus", "⌁"], ["confidence", "Confidence", "↗"]].map(([id, label, icon]) => <button className={goal === id ? "goal-card selected" : "goal-card"} onClick={() => setGoal(id)} key={id}><span>{icon}</span>{label}</button>)}</div> }, { title: "How are you feeling today?", body: "There is no right answer. This is just a starting point.", content: <div className="mood-scale">{[1, 2, 3, 4, 5].map((n) => <button className={n === 3 ? "mood-choice selected" : "mood-choice"} key={n}><span>{["low", "a little low", "okay", "good", "bright"][n - 1]}</span><b>{n}</b></button>)}</div> }]; const current = steps[step]; const next = () => { if (step < steps.length - 1) setStep(step + 1); else { const nextUser = { ...user, goals: [goal], mood: 3, stress: 4 }; localStorage.setItem("calmbear-user", JSON.stringify(nextUser)); setUser(nextUser); navigate("dashboard"); } }; return <div className="page centered-page" {...motionProps}><div className="onboarding-card"><div className="onboard-progress"><span className="onboard-logo">✦</span><div>{steps.map((_, i) => <i className={i <= step ? "filled" : ""} key={i} />)}</div><span>{step + 1}/{steps.length}</span></div><div className="onboard-content"><span className="bear-greeting">◡̈</span><h1>{current.title}</h1><p>{current.body}</p>{current.content}</div><button className="button primary full" onClick={next}>{step === steps.length - 1 ? "Enter my calm space" : "Continue"}<ArrowRight size={17} /></button></div></div> }
@@ -869,7 +869,7 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
       <div className="chat-header">
         <div className="chat-person">
           <motion.div className="chat-avatar" animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 2, repeat: Infinity }}>◡̈</motion.div>
-          <div><strong>Calm Bear</strong><span><motion.i animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2, repeat: Infinity }} /> here with you</span></div>
+          <div><strong>Innervelle</strong><span><motion.i animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2, repeat: Infinity }} /> here with you</span></div>
         </div>
         <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language"><option value="hinglish">Hinglish</option><option value="english">English</option><option value="hindi">हिन्दी</option></select>
       </div>
@@ -923,10 +923,10 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
         )}
       </div>
       <form className="chat-input" onSubmit={(e) => { e.preventDefault(); sendChat(); }}>
-        <input value={chatInput} onChange={(e) => setChatInput(e.target.value)} placeholder="Tell Calm Bear what's going on..." />
+        <input value={chatInput} onChange={(e) => setChatInput(e.target.value)} placeholder="Tell Innervelle what's going on..." />
         <button aria-label="Send message"><ArrowRight size={18} /></button>
       </form>
-      <p className="chat-disclaimer"><LockKeyhole size={12} /> Calm Bear offers general wellness support, not diagnosis or medical care.</p>
+      <p className="chat-disclaimer"><LockKeyhole size={12} /> Innervelle offers general wellness support, not diagnosis or medical care.</p>
     </div>
   </div>;
 }
@@ -1047,7 +1047,7 @@ function Profile({ user, language, setLanguage, logout, motionProps, completed }
   ];
 
   return <div className="page app-page" {...motionProps}>
-    <PageIntro eyebrow="MY WELLNESS PROFILE" title={<>A space that feels like <em>you.</em></>} body="Calm Bear uses these preferences to keep suggestions relevant. You can change them anytime."/>
+    <PageIntro eyebrow="MY WELLNESS PROFILE" title={<>A space that feels like <em>you.</em></>} body="Innervelle uses these preferences to keep suggestions relevant. You can change them anytime."/>
 
     <div className="profile-grid">
       <div className="profile-main">
@@ -1055,7 +1055,7 @@ function Profile({ user, language, setLanguage, logout, motionProps, completed }
           <motion.div className="profile-avatar" whileHover={{ scale: 1.1 }} transition={{ type: "spring", stiffness: 300 }}>
             {user?.name?.[0] || "C"}
           </motion.div>
-          <div><span className="eyebrow">YOUR PROFILE</span><h2>{user?.name || "Calm Explorer"}</h2><p>{user?.email || "demo@calmbear.local"}</p></div>
+          <div><span className="eyebrow">YOUR PROFILE</span><h2>{user?.name || "Calm Explorer"}</h2><p>{user?.email || "demo@innervelle.local"}</p></div>
           <button className="icon-button"><Plus size={17} /></button>
         </div>
         <div className="profile-fields">
@@ -1141,7 +1141,7 @@ function Quiz({ index, setIndex, answer, setAnswer, motionProps, score, setScore
 
   return <div className="page app-page quiz-page" {...motionProps}>
     <ConfettiEffect active={showCelebration} />
-    <PageIntro eyebrow="LEARN WITH CALM BEAR" title={<>Curiosity is a form of <em>care.</em></>} body="Small questions, gentle feedback and a little space to notice what you already know."/>
+    <PageIntro eyebrow="LEARN WITH INNERVELLE" title={<>Curiosity is a form of <em>care.</em></>} body="Small questions, gentle feedback and a little space to notice what you already know."/>
 
     {/* Score & Progress */}
     <div className="quiz-status-bar">
@@ -1196,7 +1196,7 @@ function Games({ motionProps, reduceMotion }) {
 }
 
 function Footer({ navigate, user }) {
-  return <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><button className="brand footer-brand-button" onClick={() => navigate(user ? "dashboard" : "home")}><span className="brand-mark">✦</span><span>calm<span>bear</span></span></button><p>A softer place to pause, reflect and find your next small step.</p></div><div className="footer-links"><div><span className="footer-label">Explore</span><button onClick={() => navigate("activities")}>Activities</button><button onClick={() => navigate("games")}>Games</button><button onClick={() => navigate("challenge")}>30 Days Calm</button></div><div><span className="footer-label">Support</span><button onClick={() => navigate("chat")}>Talk to Calm Bear</button><button onClick={() => navigate("quiz")}>Learning</button><button onClick={() => navigate(user ? "profile" : "auth")}>Your profile</button></div></div></div><div className="footer-bottom"><span>© 2026 Calm Bear</span><span>Wellness education, not medical diagnosis or treatment.</span></div></footer>;
+  return <footer className="site-footer"><div className="footer-main"><div className="footer-brand"><button className="brand footer-brand-button" onClick={() => navigate(user ? "dashboard" : "home")}><span className="brand-mark">✦</span><span>innervelle</span></button><p>A softer, more considered place to pause, reflect and find your next small step.</p></div><div className="footer-links"><div><span className="footer-label">Explore</span><button onClick={() => navigate("activities")}>Activities</button><button onClick={() => navigate("games")}>Games</button><button onClick={() => navigate("challenge")}>30 Days Calm</button></div><div><span className="footer-label">Support</span><button onClick={() => navigate("chat")}>Talk to Innervelle</button><button onClick={() => navigate("quiz")}>Learning</button><button onClick={() => navigate(user ? "profile" : "auth")}>Your profile</button></div></div></div><div className="footer-bottom"><span>© 2026 Innervelle</span><span>Wellness education, not medical diagnosis or treatment.</span></div></footer>;
 }
 
 function PageIntro({ eyebrow, title, body }) {
