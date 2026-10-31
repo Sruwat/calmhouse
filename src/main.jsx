@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect, useRef, useCallback } from "react"
 import { createRoot } from "react-dom/client";
 import { AnimatePresence, motion, useReducedMotion, useInView } from "framer-motion";
 import {
-  ArrowRight, ArrowUp, Bell, BookOpen, Brain, Check, ChevronRight, CircleHelp, CloudSun,
+  ArrowLeft, ArrowRight, ArrowUp, Bell, BookOpen, Brain, Check, ChevronRight, CircleHelp, CloudSun,
   Compass, Heart, Leaf, LockKeyhole, Menu, MessageCircle, Moon, Play, Plus,
   Sparkles, Star, Sun, Target, Trophy, UserRound, X, Zap, Search, Filter,
   Settings, Volume2, VolumeX, Award, Clock, TrendingUp, Smile, ThumbsUp,
@@ -297,6 +297,7 @@ function App() {
   const reduceMotion = useReducedMotion();
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("calmbear-user") || "null"));
   const [page, setPage] = useState(user ? "dashboard" : "home");
+  const [previousPage, setPreviousPage] = useState(null);
   const [authMode, setAuthMode] = useState("signup");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeActivity, setActiveActivity] = useState(null);
@@ -318,7 +319,8 @@ function App() {
 
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 2600); };
 
-  const navigate = (next) => { setPage(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const navigate = (next) => { if (next !== page) setPreviousPage(page); setPage(next); setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const goBack = () => { const target = previousPage || (user ? "dashboard" : "home"); setPreviousPage(null); setPage(target); setMobileOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   const handleAuth = (event) => {
     event.preventDefault();
@@ -374,7 +376,7 @@ function App() {
   };
 
   return <div className="app-shell">
-    <Header user={user} page={page} navigate={navigate} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} logout={logout} completed={completed} />
+    <Header user={user} page={page} navigate={navigate} goBack={goBack} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} logout={logout} completed={completed} />
     <main>
       <AnimatePresence mode="wait">
         {page === "home" && <motion.div key="home" {...pageTransition}><Home navigate={navigate} motionProps={motionProps} /></motion.div>}
@@ -398,7 +400,7 @@ function App() {
 }
 
 /* ─── HEADER ─── */
-function Header({ user, page, navigate, mobileOpen, setMobileOpen, logout, completed }) {
+function Header({ user, page, navigate, goBack, mobileOpen, setMobileOpen, logout, completed }) {
   const links = user ? [["dashboard", "Home"], ["chat", "Chat"], ["activities", "Activities"], ["games", "Games"], ["challenge", "Challenge"], ["progress", "Progress"]] : [];
 
   return <header className="site-header">
@@ -406,6 +408,10 @@ function Header({ user, page, navigate, mobileOpen, setMobileOpen, logout, compl
       <motion.span className="brand-mark" animate={{ rotate: [0, 10, -10, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}>✦</motion.span>
       <span>innervelle</span>
     </button>
+    <div className="header-page-actions" aria-label="Page navigation">
+      {page !== "home" && <button className="header-page-button" onClick={goBack}><ArrowLeft size={15} /> <span>Back</span></button>}
+      <button className={page === "home" ? "header-page-button active" : "header-page-button"} onClick={() => navigate("home")}>Home</button>
+    </div>
     {user && <>
       <nav className={mobileOpen ? "nav-links open" : "nav-links"}>
         {links.map(([id, label]) => <button key={id} className={page === id ? "active" : ""} onClick={() => navigate(id)}>{label}</button>)}

@@ -1814,3 +1814,19 @@ img, svg { max-width: 100%; }
   .game-runner-content { max-height: none; }
   .hero-art { min-height: 230px; }
 }
+
+/* Persistent page navigation */
+.header-page-actions { display: flex; align-items: center; gap: 4px; margin-left: 22px; }
+.header-page-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 11px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; }
+.header-page-button:hover, .header-page-button:focus-visible, .header-page-button.active { border-color: var(--line); background: #eef3eb; color: var(--ink); outline: none; }
+@media (max-width: 720px) {
+  .header-page-actions { margin-left: auto; margin-right: 5px; }
+  .header-page-button { min-height: 40px; padding: 7px 9px; }
+  .header-page-button:first-child span { display: none; }
+  .header-page-button:first-child { width: 40px; padding: 0; }
+}
+@media (max-width: 390px) {
+  .header-page-actions { margin-right: 0; }
+  .header-page-button { font-size: 11px; padding-left: 7px; padding-right: 7px; }
+  .header-page-button:first-child { width: 36px; }
+}
