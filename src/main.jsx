@@ -11,6 +11,8 @@ import {
 import "./styles.css";
 import ActivityRunner from "./components/activities/ActivityRunner.jsx";
 import GameLibrary from "./components/games/GameLibrary.jsx";
+import { findChatQuestion } from "./data/chatQuestionBank.js";
+import { bookletActivities } from "./data/bookletActivities.js";
 
 const heroImage = "/assets/calm-bear-hero.png";
 const activityImage = "/assets/breathing-bubble.png";
@@ -27,10 +29,23 @@ const activities = [
   { id: "connection", title: "Connection Quest", hindi: "Kisi ko yaad karo", tag: "Loneliness", icon: "♡", accent: "rose", minutes: 5, description: "Choose one safe, low-pressure way to reach out.", focus: "social support", category: "Connection" },
   { id: "focus", title: "Focus Forest", hindi: "Dhyaan ka jungle", tag: "Focus", icon: "⌁", accent: "teal", minutes: 10, description: "Grow a tiny forest with one focused work session.", focus: "attention and task completion", category: "Focus" },
   { id: "kindness", title: "Kindness Chain", hindi: "Achchai ki chain", tag: "Connection", icon: "✿", accent: "pink", minutes: 3, description: "Turn one kind act into a small ripple.", focus: "positive social behaviour", category: "Connection" },
-  { id: "problem", title: "Problem-Solving Path", hindi: "Agla chhota step", tag: "Pressure", icon: "↗", accent: "orange", minutes: 5, description: "Move from a big worry to one doable next step.", focus: "coping and planning", category: "Focus" }
+  { id: "problem", title: "Problem-Solving Path", hindi: "Agla chhota step", tag: "Pressure", icon: "↗", accent: "orange", minutes: 5, description: "Move from a big worry to one doable next step.", focus: "coping and planning", category: "Focus" },
+  ...bookletActivities
 ];
 
-const filterCategories = ["All", "Stress", "Sleep", "Focus", "Connection", "Feelings", "Energy"];
+const filterCategories = ["All", "Stress", "Sleep", "Focus", "Connection", "Feelings", "Energy", "Active Games"];
+
+const questionResponse = (question, language) => {
+  const categoryLine = question.category === "dopamine"
+    ? "A tiny, playful action can give your brain a sense of momentum."
+    : question.category === "serotonin"
+      ? "A gentle way to explore that is to notice what brings you steadiness, comfort, or a small lift."
+      : "Connection can feel different for everyone, so your sense of safety and consent comes first.";
+  const english = `${categoryLine} There is no perfect answer here. Take a breath, answer in your own words, and choose one small next step that feels safe and doable.`;
+  const hindi = `${categoryLine} Iska koi perfect answer nahi hai. Ek saans lijiye, apne words mein jawab dijiye, aur sirf ek chhota, safe next step choose kijiye.`;
+  const hinglish = `${categoryLine} Iska koi perfect answer nahi hai. Ek slow breath lo, apne words mein jawab do, aur ek chhota, safe next step choose karo.`;
+  return language === "english" ? english : language === "hindi" ? hindi : hinglish;
+};
 
 const concerns = [
   ["Stress", "Mujhe stress hai", "breathing"], ["Sleep", "Neend nahi aa rahi", "sleep"],
@@ -314,7 +329,7 @@ function App() {
 
   const motionProps = reduceMotion ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45 } };
   const displayName = user?.name || "friend";
-  const progress = Math.min(100, Math.round((completed.length / 12) * 100));
+  const progress = Math.min(100, Math.round((completed.length / activities.length) * 100));
   const selectedActivity = activities.find((a) => a.id === activeActivity);
 
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 2600); };
@@ -343,17 +358,20 @@ function App() {
   const sendChat = (text = chatInput) => {
     const value = text.trim(); if (!value) return;
     const lower = value.toLowerCase();
+    const matchedQuestion = findChatQuestion(value);
     let activity = activities[0];
     if (lower.includes("sleep") || lower.includes("neend") || lower.includes("tired")) activity = activities.find((a) => a.id === "sleep");
     else if (lower.includes("anger") || lower.includes("gussa")) activity = activities.find((a) => a.id === "traffic");
     else if (lower.includes("focus") || lower.includes("padh")) activity = activities.find((a) => a.id === "focus");
     else if (lower.includes("lonely") || lower.includes("akela")) activity = activities.find((a) => a.id === "connection");
     else if (lower.includes("anx") || lower.includes("overthink")) activity = activities.find((a) => a.id === "senses");
-    const reply = language === "english"
-      ? `I hear you. Let's make this moment a little lighter. You can try ${activity.title} for ${activity.minutes} minutes.`
-      : language === "hindi"
-        ? `Main samajh raha hoon. Is pal ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte hain.`
-        : `Main samajh raha hoon. Is moment ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte ho.`;
+    const reply = matchedQuestion
+      ? questionResponse(matchedQuestion, language)
+      : language === "english"
+        ? `I hear you. Let's make this moment a little lighter. You can try ${activity.title} for ${activity.minutes} minutes.`
+        : language === "hindi"
+          ? `Main samajh raha hoon. Is pal ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte hain.`
+          : `Main samajh raha hoon. Is moment ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte ho.`;
     setChat((items) => [...items, { role: "user", text: value }]);
     setChatInput("");
     setIsTyping(true);
@@ -720,7 +738,7 @@ function Dashboard({ user, navigate, completed, progress, motionProps, setActive
         <div className="progress-card">
           <div className="progress-card-top"><span className="eyebrow">YOUR CALM STREAK</span><span className="streak-icon">✦</span></div>
           <ProgressRing progress={progress} size={100} strokeWidth={8} />
-          <p>Every small step counts. You've completed {completed.length} of 12 activities.</p>
+          <p>Every small step counts. You've completed {completed.length} of {activities.length} activities.</p>
           <button className="button pale full" onClick={() => navigate("progress")}>View progress <ChevronRight size={15} /></button>
         </div>
         <div className="journal-card"><div className="journal-icon"><BookOpen size={18} /></div><p className="eyebrow">REFLECTION JOURNAL</p><h3>What is one thing you need less of today?</h3><button className="link-button" onClick={() => navigate("chat")}>Write a note <ArrowRight size={14} /></button></div>

@@ -1473,6 +1473,30 @@ function ProblemSolvingPath({ next }) {
   );
 }
 
+function BookletGame({ activity, next }) {
+  const [step, setStep] = useState(0);
+  const steps = [
+    { eyebrow: "SET UP", title: "Get everyone ready", body: `${activity.section} · Suggested age ${activity.age}. Use a clear, supervised space and soft equipment where needed.`, action: "Ready to begin" },
+    { eyebrow: "PLAY", title: "Try the activity", body: activity.instructions, action: "I tried it" },
+    { eyebrow: "CHECK IN", title: "Notice the moment", body: "What worked well? Keep the game inclusive, let players adapt the pace, and stop if anyone feels unsafe or uncomfortable.", action: "Finish activity" }
+  ];
+  const current = steps[step];
+  const advance = () => { playZenTone(step === steps.length - 1 ? "chime" : "pop"); if (step === steps.length - 1) next(); else setStep((value) => value + 1); };
+
+  return (
+    <ActivityStage eyebrow={current.eyebrow} title={current.title} action={advance} actionLabel={current.action}>
+      <div className="booklet-game-card">
+        <span className="booklet-game-section">{activity.section} · {activity.tag}</span>
+        <p>{current.body}</p>
+        <div className="booklet-game-progress" aria-label={`Step ${step + 1} of ${steps.length}`}>
+          {steps.map((_, index) => <i key={index} className={index <= step ? "active" : ""} />)}
+        </div>
+        <small>Step {step + 1} of {steps.length}</small>
+      </div>
+    </ActivityStage>
+  );
+}
+
 /* ─────────────────────────────────────────────────────────────
    ACTIVITY REGISTRY & MAIN RUNNER EXPORT
    ───────────────────────────────────────────────────────────── */
@@ -1493,7 +1517,7 @@ const components = {
 
 export default function ActivityRunner({ activity, complete, close, reduceMotion, language = "hinglish" }) {
   const [stage, setStage] = useState("intro");
-  const Component = useMemo(() => components[activity.id] || BreathingBubble, [activity.id]);
+  const Component = useMemo(() => components[activity.id] || (activity.booklet ? BookletGame : BreathingBubble), [activity]);
 
   const finish = (result = {}) => {
     complete({ activityId: activity.id, completed: true, durationSeconds: activity.minutes * 60, ...result });
@@ -1546,6 +1570,7 @@ export default function ActivityRunner({ activity, complete, close, reduceMotion
               transition={{ duration: 0.25 }}
             >
               <Component
+                activity={activity}
                 next={() => setStage("reflect")}
                 reducedMotion={reduceMotion}
               />

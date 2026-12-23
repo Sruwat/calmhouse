@@ -1830,3 +1830,11 @@ img, svg { max-width: 100%; }
   .header-page-button { font-size: 11px; padding-left: 7px; padding-right: 7px; }
   .header-page-button:first-child { width: 36px; }
 }
+
+.booklet-game-card { margin-top: 20px; padding: 18px; border-radius: 14px; background: #f3f5ed; text-align: left; }
+.booklet-game-section { display: block; color: var(--mint-deep); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.booklet-game-card p { margin: 14px 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.booklet-game-card small { display: block; margin-top: 9px; color: var(--muted); font-size: 11px; }
+.booklet-game-progress { display: flex; gap: 7px; }
+.booklet-game-progress i { display: block; height: 5px; flex: 1; border-radius: 99px; background: #dfe6dc; }
+.booklet-game-progress i.active { background: var(--coral); }
