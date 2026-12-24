@@ -35,16 +35,65 @@ const activities = [
 
 const filterCategories = ["All", "Stress", "Sleep", "Focus", "Connection", "Feelings", "Energy", "Active Games"];
 
+const chatCopy = {
+  english: {
+    welcome: "Hi there. I'm here to listen. What's been taking up space in your mind today?",
+    here: "here with you",
+    suggestions: ["I feel stressed", "I cannot sleep", "I am overthinking", "I cannot focus"],
+    placeholder: "Tell Innervelle what's going on...",
+    tryActivity: "Try this activity",
+    typing: "Innervelle is thinking...",
+    generic: (activity) => `I hear you. Let's make this moment a little lighter. You can try ${activity.title} for ${activity.minutes} minutes.`,
+    disclaimer: "Innervelle offers general wellness support, not diagnosis or medical care."
+  },
+  hindi: {
+    welcome: "नमस्ते। मैं आपकी बात सुनने के लिए यहाँ हूँ। आज आपके मन में क्या चल रहा है?",
+    here: "आपके साथ",
+    suggestions: ["मैं तनाव में हूँ", "मुझे नींद नहीं आ रही", "मैं बहुत सोच रहा हूँ", "मेरा ध्यान नहीं लग रहा"],
+    placeholder: "Innervelle को बताइए कि आप कैसा महसूस कर रहे हैं...",
+    tryActivity: "यह गतिविधि आज़माएँ",
+    typing: "Innervelle सोच रहा है...",
+    generic: (activity) => `मैं आपकी बात समझ रहा हूँ। इस पल को थोड़ा हल्का बनाते हैं। आप ${activity.hindi || activity.title} गतिविधि ${activity.minutes} मिनट के लिए आज़मा सकते हैं।`,
+    disclaimer: "Innervelle सामान्य wellness सहायता देता है, diagnosis या medical care नहीं।"
+  },
+  hinglish: {
+    welcome: "Hi yaar. Main yahan sunne ke liye hoon. Aaj tumhare mind mein kya chal raha hai?",
+    here: "here with you",
+    suggestions: ["Mujhe stress hai", "Neend nahi aa rahi", "Main overthink kar raha hoon", "Mera focus nahi ban raha"],
+    placeholder: "Innervelle ko batao kya chal raha hai...",
+    tryActivity: "Try this activity",
+    typing: "Innervelle soch raha hai...",
+    generic: (activity) => `Main samajh raha hoon. Is moment ko thoda halka banate hain. Aap ${activity.hindi || activity.title} activity ${activity.minutes} minute ke liye try kar sakte ho.`,
+    disclaimer: "Innervelle general wellness support deta hai, diagnosis ya medical care nahi."
+  }
+};
+
 const questionResponse = (question, language) => {
-  const categoryLine = question.category === "dopamine"
-    ? "A tiny, playful action can give your brain a sense of momentum."
-    : question.category === "serotonin"
-      ? "A gentle way to explore that is to notice what brings you steadiness, comfort, or a small lift."
-      : "Connection can feel different for everyone, so your sense of safety and consent comes first.";
-  const english = `${categoryLine} There is no perfect answer here. Take a breath, answer in your own words, and choose one small next step that feels safe and doable.`;
-  const hindi = `${categoryLine} Iska koi perfect answer nahi hai. Ek saans lijiye, apne words mein jawab dijiye, aur sirf ek chhota, safe next step choose kijiye.`;
-  const hinglish = `${categoryLine} Iska koi perfect answer nahi hai. Ek slow breath lo, apne words mein jawab do, aur ek chhota, safe next step choose karo.`;
-  return language === "english" ? english : language === "hindi" ? hindi : hinglish;
+  const lines = {
+    dopamine: {
+      english: "A tiny, playful action can give your brain a sense of momentum.",
+      hindi: "एक छोटा और मज़ेदार कदम आपके दिमाग को आगे बढ़ने का एहसास दे सकता है।",
+      hinglish: "Ek chhota, playful action tumhare brain ko momentum ka feeling de sakta hai।"
+    },
+    serotonin: {
+      english: "A gentle way to explore that is to notice what brings you steadiness, comfort, or a small lift.",
+      hindi: "इसे समझने का एक आसान तरीका है कि आप देखें कौन-सी चीज़ आपको स्थिरता, आराम या थोड़ी खुशी देती है।",
+      hinglish: "Isse explore karne ka gentle way hai notice karna ki kya tumhe steadiness, comfort ya thodi khushi deta hai।"
+    },
+    oxytocin: {
+      english: "Connection can feel different for everyone, so your sense of safety and consent comes first.",
+      hindi: "हर व्यक्ति के लिए जुड़ाव अलग महसूस हो सकता है, इसलिए आपकी सुरक्षा और सहमति सबसे पहले आती है।",
+      hinglish: "Connection sabke liye different feel ho sakta hai, isliye safety aur consent sabse pehle aate hain।"
+    }
+  };
+  const copy = chatCopy[language] || chatCopy.hinglish;
+  const line = lines[question.category]?.[language] || lines[question.category]?.hinglish || lines.serotonin.hinglish;
+  const ending = {
+    english: "There is no perfect answer here. Take a breath, answer in your own words, and choose one small next step that feels safe and doable.",
+    hindi: "यहाँ कोई सही या गलत जवाब नहीं है। एक गहरी साँस लें, अपने शब्दों में जवाब दें और एक छोटा, सुरक्षित अगला कदम चुनें।",
+    hinglish: "Iska koi perfect answer nahi hai. Ek slow breath lo, apne words mein jawab do, aur ek chhota, safe next step choose karo।"
+  };
+  return `${line} ${ending[language] || ending.hinglish}`;
 };
 
 const concerns = [
@@ -236,12 +285,13 @@ function ScrollSection({ children, className = "", delay = 0 }) {
 }
 
 /* ─── Typing Indicator ─── */
-function TypingIndicator() {
+function TypingIndicator({ label = "Innervelle is thinking..." }) {
   return (
     <div className="typing-indicator">
       <motion.span animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.2, repeat: Infinity, delay: 0 }} />
       <motion.span animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.2, repeat: Infinity, delay: 0.2 }} />
       <motion.span animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.2, repeat: Infinity, delay: 0.4 }} />
+      <small>{label}</small>
     </div>
   );
 }
@@ -319,13 +369,17 @@ function App() {
   const [completed, setCompleted] = useState(() => JSON.parse(localStorage.getItem("calmbear-completed") || "[]"));
   const [chat, setChat] = useState([]);
   const [chatInput, setChatInput] = useState("");
-  const [language, setLanguage] = useState("hinglish");
+  const [language, setLanguage] = useState(() => localStorage.getItem("innervelle-language") || "hinglish");
   const [mood, setMood] = useState(3);
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizAnswer, setQuizAnswer] = useState(null);
   const [toast, setToast] = useState("");
   const [quizScore, setQuizScore] = useState(0);
   const [isTyping, setIsTyping] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("innervelle-language", language);
+  }, [language]);
 
   const motionProps = reduceMotion ? {} : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45 } };
   const displayName = user?.name || "friend";
@@ -365,13 +419,8 @@ function App() {
     else if (lower.includes("focus") || lower.includes("padh")) activity = activities.find((a) => a.id === "focus");
     else if (lower.includes("lonely") || lower.includes("akela")) activity = activities.find((a) => a.id === "connection");
     else if (lower.includes("anx") || lower.includes("overthink")) activity = activities.find((a) => a.id === "senses");
-    const reply = matchedQuestion
-      ? questionResponse(matchedQuestion, language)
-      : language === "english"
-        ? `I hear you. Let's make this moment a little lighter. You can try ${activity.title} for ${activity.minutes} minutes.`
-        : language === "hindi"
-          ? `Main samajh raha hoon. Is pal ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte hain.`
-          : `Main samajh raha hoon. Is moment ko thoda halka banate hain. Aap ${activity.hindi} activity ${activity.minutes} minute ke liye try kar sakte ho.`;
+    const copy = chatCopy[language] || chatCopy.hinglish;
+    const reply = matchedQuestion ? questionResponse(matchedQuestion, language) : copy.generic(activity);
     setChat((items) => [...items, { role: "user", text: value }]);
     setChatInput("");
     setIsTyping(true);
@@ -870,6 +919,7 @@ function Challenge({ completed, setActiveActivity, motionProps }) { return <div 
 function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, setActiveActivity, motionProps, isTyping }) {
   const chatBodyRef = useRef(null);
   const [reactions, setReactions] = useState({});
+  const copy = chatCopy[language] || chatCopy.hinglish;
 
   // Smooth scroll to bottom on new messages
   useEffect(() => {
@@ -893,17 +943,14 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
       <div className="chat-header">
         <div className="chat-person">
           <motion.div className="chat-avatar" animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 2, repeat: Infinity }}>◡̈</motion.div>
-          <div><strong>Innervelle</strong><span><motion.i animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2, repeat: Infinity }} /> here with you</span></div>
+          <div><strong>Innervelle</strong><span><motion.i animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 2, repeat: Infinity }} /> {copy.here}</span></div>
         </div>
         <select value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language"><option value="hinglish">Hinglish</option><option value="english">English</option><option value="hindi">हिन्दी</option></select>
       </div>
       <div className="chat-body" ref={chatBodyRef}>
-        <div className="chat-welcome"><span>✦</span><p>Hi {language === "english" ? "there" : "yaar"}. I'm here to listen. What's been taking up space in your mind today?</p></div>
+        <div className="chat-welcome"><span>✦</span><p>{copy.welcome}</p></div>
         {chat.length === 0 && <div className="chat-suggestions">
-          <button onClick={() => sendChat("Mujhe stress hai")}>Mujhe stress hai</button>
-          <button onClick={() => sendChat("Neend nahi aa rahi")}>Neend nahi aa rahi</button>
-          <button onClick={() => sendChat("I am overthinking")}>I am overthinking</button>
-          <button onClick={() => sendChat("Mera focus nahi ban raha")}>Mera focus nahi ban raha</button>
+          {copy.suggestions.map((suggestion) => <button key={suggestion} onClick={() => sendChat(suggestion)}>{suggestion}</button>)}
         </div>}
         <AnimatePresence>
           {chat.map((message, i) => (
@@ -917,7 +964,7 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
               <span className="message-avatar">{message.role === "bear" ? "✦" : "You"}</span>
               <div>
                 <p>{message.text}</p>
-                {message.activity && <button className="inline-activity" onClick={() => setActiveActivity(message.activity)}>Try this activity <ArrowRight size={14} /></button>}
+                {message.activity && <button className="inline-activity" onClick={() => setActiveActivity(message.activity)}>{copy.tryActivity} <ArrowRight size={14} /></button>}
                 <div className="message-reactions">
                   {["❤️", "👍", "😊"].map((emoji) => (
                     <motion.button
@@ -942,15 +989,15 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
             animate={{ opacity: 1, y: 0 }}
           >
             <span className="message-avatar">✦</span>
-            <div><TypingIndicator /></div>
+            <div><TypingIndicator label={copy.typing} /></div>
           </motion.div>
         )}
       </div>
       <form className="chat-input" onSubmit={(e) => { e.preventDefault(); sendChat(); }}>
-        <input value={chatInput} onChange={(e) => setChatInput(e.target.value)} placeholder="Tell Innervelle what's going on..." />
+        <input value={chatInput} onChange={(e) => setChatInput(e.target.value)} placeholder={copy.placeholder} />
         <button aria-label="Send message"><ArrowRight size={18} /></button>
       </form>
-      <p className="chat-disclaimer"><LockKeyhole size={12} /> Innervelle offers general wellness support, not diagnosis or medical care.</p>
+      <p className="chat-disclaimer"><LockKeyhole size={12} /> {copy.disclaimer}</p>
     </div>
   </div>;
 }

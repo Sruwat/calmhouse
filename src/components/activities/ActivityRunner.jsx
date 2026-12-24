@@ -60,9 +60,9 @@ function playZenTone(type = "bell") {
 }
 
 const labels = {
-  english: { start: "Start activity", done: "I’m done", save: "Save my moment", later: "Maybe later" },
-  hindi: { start: "गतिविधि शुरू करें", done: "मैंने पूरा किया", save: "मेरा पल सेव करें", later: "बाद में" },
-  hinglish: { start: "Start activity", done: "Maine complete kiya", save: "Save my moment", later: "Maybe later" }
+  english: { start: "Start activity", done: "I’m done", save: "Save my moment", later: "Maybe later", supports: "This supports", reflectTitle: "How do you feel now?", reflectBody: "There is no score here. Just notice the shift, if there was one.", reflectionPlaceholder: "Optional: what felt most comforting?", focusLabel: "Your reset" },
+  hindi: { start: "गतिविधि शुरू करें", done: "मैंने पूरा किया", save: "मेरा पल सेव करें", later: "बाद में", supports: "यह मदद करता है", reflectTitle: "अब आप कैसा महसूस कर रहे हैं?", reflectBody: "यहाँ कोई स्कोर नहीं है। बस ध्यान दें कि कोई बदलाव महसूस हुआ या नहीं।", reflectionPlaceholder: "वैकल्पिक: आपको सबसे अधिक आराम किससे मिला?", focusLabel: "आपका रीसेट" },
+  hinglish: { start: "Start activity", done: "Maine complete kiya", save: "Save my moment", later: "Maybe later", supports: "Yeh support karta hai", reflectTitle: "Ab aap kaisa feel kar rahe ho?", reflectBody: "Yahan koi score nahi hai. Bas notice karo ki koi shift feel hua ya nahi.", reflectionPlaceholder: "Optional: sabse comforting kya laga?", focusLabel: "Your reset" }
 };
 
 function ActivityIntro({ activity, start, close, language }) {
@@ -83,7 +83,7 @@ function ActivityIntro({ activity, start, close, language }) {
       <p>{activity.description}</p>
       <div className="runner-focus">
         <Sparkles size={18} className="spin-slow" />
-        <span>This supports <strong>{activity.focus}</strong>.</span>
+        <span>{copy.supports} <strong>{activity.focus}</strong>.</span>
       </div>
       <motion.button
         className="button primary full"
@@ -118,8 +118,8 @@ function Reflection({ activity, complete, language }) {
       >
         ✦
       </motion.span>
-      <h2>How do you feel now?</h2>
-      <p>There is no score here. Just notice the shift, if there was one.</p>
+      <h2>{copy.reflectTitle}</h2>
+      <p>{copy.reflectBody}</p>
       <div className="mood-scale small">
         {[
           { level: 1, label: "Tense", icon: "🌧" },
@@ -142,7 +142,7 @@ function Reflection({ activity, complete, language }) {
       <textarea
         value={reflection}
         onChange={(event) => setReflection(event.target.value)}
-        placeholder="Optional: what felt most comforting?"
+        placeholder={copy.reflectionPlaceholder}
         aria-label="Optional reflection"
       />
       <motion.button
@@ -1473,12 +1473,19 @@ function ProblemSolvingPath({ next }) {
   );
 }
 
-function BookletGame({ activity, next }) {
+const bookletCopy = {
+  english: { setup: "SET UP", setupTitle: "Get everyone ready", play: "PLAY", playTitle: "Try the activity", check: "CHECK IN", checkTitle: "Notice the moment", setupAction: "Ready to begin", playAction: "I tried it", checkAction: "Finish activity", safety: "What worked well? Keep the game inclusive, let players adapt the pace, and stop if anyone feels unsafe or uncomfortable.", step: "Step" },
+  hindi: { setup: "तैयारी", setupTitle: "सबको तैयार करें", play: "खेलें", playTitle: "गतिविधि आज़माएँ", check: "जाँच", checkTitle: "इस पल को महसूस करें", setupAction: "शुरू करने के लिए तैयार", playAction: "मैंने आज़माया", checkAction: "गतिविधि पूरी करें", safety: "क्या अच्छा रहा? सभी को शामिल रखें, गति बदलने दें और किसी को असुरक्षित या असहज लगे तो रुक जाएँ।", step: "चरण" },
+  hinglish: { setup: "SET UP", setupTitle: "Sabko ready karo", play: "PLAY", playTitle: "Activity try karo", check: "CHECK IN", checkTitle: "Is pal ko notice karo", setupAction: "Ready to begin", playAction: "Maine try kiya", checkAction: "Activity complete karo", safety: "Kya achha raha? Game ko inclusive rakho, pace badalne do, aur kisi ko unsafe ya uncomfortable lage to ruk jao.", step: "Step" }
+};
+
+function BookletGame({ activity, next, language = "hinglish" }) {
+  const copy = bookletCopy[language] || bookletCopy.hinglish;
   const [step, setStep] = useState(0);
   const steps = [
-    { eyebrow: "SET UP", title: "Get everyone ready", body: `${activity.section} · Suggested age ${activity.age}. Use a clear, supervised space and soft equipment where needed.`, action: "Ready to begin" },
-    { eyebrow: "PLAY", title: "Try the activity", body: activity.instructions, action: "I tried it" },
-    { eyebrow: "CHECK IN", title: "Notice the moment", body: "What worked well? Keep the game inclusive, let players adapt the pace, and stop if anyone feels unsafe or uncomfortable.", action: "Finish activity" }
+    { eyebrow: copy.setup, title: copy.setupTitle, body: `${activity.section} · Suggested age ${activity.age}. Use a clear, supervised space and soft equipment where needed.`, action: copy.setupAction },
+    { eyebrow: copy.play, title: copy.playTitle, body: activity.instructions, action: copy.playAction },
+    { eyebrow: copy.check, title: copy.checkTitle, body: copy.safety, action: copy.checkAction }
   ];
   const current = steps[step];
   const advance = () => { playZenTone(step === steps.length - 1 ? "chime" : "pop"); if (step === steps.length - 1) next(); else setStep((value) => value + 1); };
@@ -1491,7 +1498,7 @@ function BookletGame({ activity, next }) {
         <div className="booklet-game-progress" aria-label={`Step ${step + 1} of ${steps.length}`}>
           {steps.map((_, index) => <i key={index} className={index <= step ? "active" : ""} />)}
         </div>
-        <small>Step {step + 1} of {steps.length}</small>
+        <small>{copy.step} {step + 1} of {steps.length}</small>
       </div>
     </ActivityStage>
   );
@@ -1573,6 +1580,7 @@ export default function ActivityRunner({ activity, complete, close, reduceMotion
                 activity={activity}
                 next={() => setStage("reflect")}
                 reducedMotion={reduceMotion}
+                language={language}
               />
             </motion.div>
           )}
