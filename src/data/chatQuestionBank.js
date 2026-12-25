@@ -205,7 +205,7 @@ On a scale of 1-10 how much did these questions lift your mood right now?`;
 const oxytocin = `
 Do you really feel happy when you hug your partner?
 How do you feel when you cuddle somebody for 2 minutes?
-How do you feel when you meet with some of your old friends and have nice interactions?
+How do you feel when you meet with some of your old friends and you people tend to have nice interactions with each other?
 How do you feel when you talk to your parents?
 Do you like to interact with your parents?
 Do you naturally feel happy or heightened after doing a physical activity?
