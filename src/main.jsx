@@ -43,7 +43,8 @@ const chatCopy = {
     placeholder: "Tell Innervelle what's going on...",
     tryActivity: "Try this activity",
     typing: "Innervelle is thinking...",
-    generic: (activity) => `I hear you. Let's make this moment a little lighter. You can try ${activity.title} for ${activity.minutes} minutes.`,
+    generic: () => "I hear you. Let's slow this down for a moment. What part feels hardest right now?",
+    optionalActivity: "Optional activity",
     disclaimer: "Innervelle offers general wellness support, not diagnosis or medical care."
   },
   hindi: {
@@ -53,7 +54,8 @@ const chatCopy = {
     placeholder: "Innervelle को बताइए कि आप कैसा महसूस कर रहे हैं...",
     tryActivity: "यह गतिविधि आज़माएँ",
     typing: "Innervelle सोच रहा है...",
-    generic: (activity) => `मैं आपकी बात समझ रहा हूँ। इस पल को थोड़ा हल्का बनाते हैं। आप ${activity.hindi || activity.title} गतिविधि ${activity.minutes} मिनट के लिए आज़मा सकते हैं।`,
+    generic: () => "मैं आपकी बात समझ रहा हूँ। आइए इस पल को थोड़ा धीमा करें। अभी सबसे मुश्किल हिस्सा आपको क्या लग रहा है?",
+    optionalActivity: "वैकल्पिक गतिविधि",
     disclaimer: "Innervelle सामान्य wellness सहायता देता है, diagnosis या medical care नहीं।"
   },
   hinglish: {
@@ -63,7 +65,8 @@ const chatCopy = {
     placeholder: "Innervelle ko batao kya chal raha hai...",
     tryActivity: "Try this activity",
     typing: "Innervelle soch raha hai...",
-    generic: (activity) => `Main samajh raha hoon. Is moment ko thoda halka banate hain. Aap ${activity.hindi || activity.title} activity ${activity.minutes} minute ke liye try kar sakte ho.`,
+    generic: () => "Main samajh raha hoon. Is moment ko thoda slow karte hain. Abhi sabse difficult part kya lag raha hai?",
+    optionalActivity: "Optional activity",
     disclaimer: "Innervelle general wellness support deta hai, diagnosis ya medical care nahi."
   }
 };
@@ -88,12 +91,17 @@ const questionResponse = (question, language) => {
   };
   const copy = chatCopy[language] || chatCopy.hinglish;
   const line = lines[question.category]?.[language] || lines[question.category]?.hinglish || lines.serotonin.hinglish;
+  const context = {
+    english: "That is a reflection question from your wellbeing set. Think of one recent, real example instead of searching for a perfect yes-or-no answer.",
+    hindi: "यह आपके wellbeing set का एक आत्म-चिंतन वाला सवाल है। सही हाँ या ना ढूँढने के बजाय अपने हाल के किसी वास्तविक अनुभव के बारे में सोचें।",
+    hinglish: "Yeh tumhare wellbeing set ka reflection question hai. Perfect yes-or-no answer dhoondhne ke bajay apne recent real experience ke baare mein socho।"
+  };
   const ending = {
     english: "There is no perfect answer here. Take a breath, answer in your own words, and choose one small next step that feels safe and doable.",
     hindi: "यहाँ कोई सही या गलत जवाब नहीं है। एक गहरी साँस लें, अपने शब्दों में जवाब दें और एक छोटा, सुरक्षित अगला कदम चुनें।",
     hinglish: "Iska koi perfect answer nahi hai. Ek slow breath lo, apne words mein jawab do, aur ek chhota, safe next step choose karo।"
   };
-  return `${line} ${ending[language] || ending.hinglish}`;
+  return `${context[language] || context.hinglish} ${line} ${ending[language] || ending.hinglish}`;
 };
 
 const concerns = [
@@ -964,7 +972,7 @@ function Chat({ language, setLanguage, chat, chatInput, setChatInput, sendChat, 
               <span className="message-avatar">{message.role === "bear" ? "✦" : "You"}</span>
               <div>
                 <p>{message.text}</p>
-                {message.activity && <button className="inline-activity" onClick={() => setActiveActivity(message.activity)}>{copy.tryActivity} <ArrowRight size={14} /></button>}
+                {message.activity && <button className="inline-activity" onClick={() => setActiveActivity(message.activity)}>{copy.optionalActivity}: {copy.tryActivity} <ArrowRight size={14} /></button>}
                 <div className="message-reactions">
                   {["❤️", "👍", "😊"].map((emoji) => (
                     <motion.button
